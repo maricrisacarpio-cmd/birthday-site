@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jovito Anito Jr. 🧬🔭</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4facfe 100%);
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating science particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            animation: float 12s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Login Screen */
+        #loginScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-box {
+            background: rgba(255,255,255,0.95);
+            padding: 45px 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 45px rgba(0,0,0,0.25);
+            max-width: 420px;
+            width: 100%;
+            border-top: 5px solid #4facfe;
+        }
+
+        .owner-name {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 5px rgba(79,172,254,0.5); }
+            50% { transform: scale(1.05); text-shadow: 0 0 20px rgba(79,172,254,0.8); }
+            100% { transform: scale(1); text-shadow: 0 0 5px rgba(79,172,254,0.5); }
+        }
+
+        .login-box h2 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .login-box p {
+            color: #444;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .age-input {
+            width: 75px;
+            height: 75px;
+            font-size: 2.3rem;
+            text-align: center;
+            border: 3px solid #4facfe;
+            border-radius: 12px;
+            outline: none;
+            transition: 0.3s;
+            background: #f8fbff;
+        }
+
+        .age-input:focus {
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 5px rgba(79,172,254,0.25);
+        }
+
+        .enter-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.15rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30,60,114,0.35);
+        }
+
+        /* Main Greeting Screen */
+        #greetingScreen {
+            display: none;
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .countdown-box {
+            background: rgba(255,255,255,0.95);
+            padding: 28px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+            border-left: 5px solid #4facfe;
+        }
+
+        .countdown-box h3 {
+            color: #1e3c72;
+            margin-bottom: 18px;
+            font-size: 1.4rem;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .count-item {
+            background: linear-gradient(135deg, #2a5298, #4facfe);
+            color: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            min-width: 95px;
+            box-shadow: 0 4px 12px rgba(42,82,152,0.3);
+        }
+
+        .count-number {
+            font-size: 2.1rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .count-label {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .greeting-card {
+            background: rgba(255,255,255,0.97);
+            padding: 45px 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 45px rgba(0,0,0,0.25);
+            border-bottom: 5px solid #1e3c72;
+        }
+
+        .greeting-card h1 {
+            color: #1e3c72;
+            font-size: 2.3rem;
+            margin-bottom: 30px;
+        }
+
+        .greeting-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .sign-off {
+            margin-top: 30px;
+            text-align: left;
+            font-weight: 600;
+            color: #2a5298;
+            font-size: 1.2rem;
+        }
+
+        .science-note {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: #555;
+            font-style: italic;
+            text-align: left;
+        }
+
+        @media (max-width: 480px) {
+            .owner-name { font-size: 1.5rem; }
+            .greeting-card h1 { font-size: 1.8rem; }
+            .greeting-text { font-size: 1.05rem; }
+            .count-item { min-width: 80px; padding: 14px 18px; }
+            .count-number { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating science particles -->
+    <script>
+        for(let i=0; i<15; i++){
+            let p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random()*100 + '%';
+            p.style.width = p.style.height = (Math.random()*12 + 5) + 'px';
+            p.style.animationDelay = (Math.random()*12) + 's';
+            document.body.appendChild(p);
+        }
+    </script>
+
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div class="login-box">
+            <div class="owner-name">🔬 Jovito Anito Jr. 🧪</div>
+            <h2>🔒 Special Greeting Inside!</h2>
+            <p>Please enter your age to unlock your surprise</p>
+            <div class="input-group">
+                <input type="number" min="0" max="9" class="age-input" id="num1" maxlength="1" placeholder="0" required>
+                <input type="number" min="0" max="9" class="age-input" id="num2" maxlength="1" placeholder="0" required>
+            </div>
+            <button class="enter-btn" onclick="openGreeting()">Open Greeting 🎁</button>
+        </div>
+    </div>
+
+    <!-- Greeting Screen -->
+    <div id="greetingScreen">
+        <div class="countdown-box">
+            <h3>⏳ Time Until Your Special Day</h3>
+            <div class="countdown">
+                <div class="count-item">
+                    <span class="count-number" id="days">0</span>
+                    <span class="count-label">Days</span>
+                </div>
+                <div class="count-item">
+                    <span class="count-number" id="hours">0</span>
+                    <span class="count-label">Hours</span>
+                </div>
+                <div class="count-item">
+                    <span class="count-number" id="minutes">0</span>
+                    <span class="count-label">Mins</span>
+                </div>
+                <div class="count-item">
+                    <span class="count-number" id="seconds">0</span>
+                    <span class="count-label">Secs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="greeting-card">
+            <h1>Happy Birthday, Tito Jov! 🥳🎉</h1>
+            <div class="greeting-text">
+Dili nalang nako i-mention imong edad kay basin masuko ang birthday celebrant. 😂
+
+Wishing you all the best in life! I hope you'll be able to achieve everything you've been working and praying for — may your research break new ground, your discoveries be endless, and your lectures always inspire curious minds! 📚🔭
+
+Thank you so much for everything, Tito! 🥰 You're truly a blessing to me and my Mama.
+
+May God continue to bless you with good health, happiness, strength, and many more birthdays to celebrate. May He also continue to guide, protect, and bless you and everyone around you. 🙏🫶
+
+Enjoy your special day, Tito! God bless you always, and Happy Birthday again! 🎂🎈
+            </div>
+
+            <div class="sign-off">
+                Love, your truly niece(nephew) CriCri 🤣
+            </div>
+
+            <div class="science-note">
+                🧬 Here’s to more experiments, breakthroughs, and wonderful years ahead!
+            </div>
+        </div>
+    </div>
+
+<script>
+    function openGreeting() {
+        const firstNum = document.getElementById('num1').value;
+        const secondNum = document.getElementById('num2').value;
+
+        if(firstNum !== "" && secondNum !== "") {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('greetingScreen').style.display = 'block';
+            startCountdown();
+        } else {
+            alert("Please enter your age in both boxes first! 😊");
+        }
+    }
+
+    function startCountdown() {
+        const birthdayDate = new Date("July 9, 2026 00:00:00").getTime();
+
+        const updateTimer = setInterval(function() {
+            const now = new Date().getTime();
+            const timeLeft = birthdayDate - now;
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+
+            if (timeLeft < 0) {
+                clearInterval(updateTimer);
+                document.querySelector(".countdown-box h3").innerText = "🎊 HAPPY BIRTHDAY! 🎊";
+                document.querySelector(".countdown").innerHTML = "<h3>✨ Celebrating another year of wisdom and discovery, Tito Jovito Anito Jr.! ✨</h3>";
+            }
+        }, 1000);
+    }
+
+    document.addEventListener('keydown', event => {
+        if(event.key === "Enter") openGreeting();
+    });
+</script>
+</body>
+</html>
